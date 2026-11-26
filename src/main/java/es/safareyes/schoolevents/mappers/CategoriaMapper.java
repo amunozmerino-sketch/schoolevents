@@ -8,14 +8,15 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
 
+import java.util.List;
+
 @Mapper(componentModel = "spring")
 public interface CategoriaMapper {
 
     @Mapping(target = "color", source = "color.codHex")
-    CategoriaResponse aResumen(Categoria categoria);
+    CategoriaResponse aResponse(Categoria categoria);
 
-    @Mapping(target = "color", source = "color.codHex")
-    CategoriaSimplificadaResponse aSimplificada(Categoria categoria);
+    List<CategoriaResponse> aListaResponse(List<Categoria> categorias);
 
     @Named("colorNativoACodHex")
     default String colorNumACodHex(Integer colorNum) {

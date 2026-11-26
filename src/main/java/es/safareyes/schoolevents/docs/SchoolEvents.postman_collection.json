@@ -1,0 +1,555 @@
+{
+  "info": {
+    "_postman_id": "7b361f90-23e3-46fc-8ecb-7eb3c9fe3e3f",
+    "name": "SchoolEvents",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60140806",
+    "_collection_link": "https://go.postman.co/collection/60140806-7b361f90-23e3-46fc-8ecb-7eb3c9fe3e3f?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Evento",
+      "item": [
+        {
+          "name": "POST",
+          "item": [
+            {
+              "name": "/eventos",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"titulo\": \"Recogida de Alimentos\",\r\n  \"descripcion\": \"Campaña de recogida de alimentos no perecederos para el banco de alimentos local, con talleres y actividades para el alumnado.\",\r\n  \"foto\": \"recogida-alimentos.jpg\",\r\n  \"idLugar\": 1,\r\n  \"fechaIni\": \"15/12/2026\",\r\n  \"horaIni\": \"10:00\",\r\n  \"horaFin\": \"13:30\",\r\n  \"fechaLimite\": \"10/12/2026\",\r\n  \"aforoMax\": 60,\r\n  \"idCursos\": [],\r\n  \"idCategoria\": 3,\r\n  \"requisitos\": [\r\n    \"Traer al menos un alimento no perecedero\",\r\n    \"Autorización firmada por el tutor legal\"\r\n  ],\r\n  \"idUsuarioAutor\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/eventos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "eventos"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "/eventos/id/inscripciones",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"titulo\": \"Recogida de Alimentos\",\r\n  \"descripcion\": \"Campaña de recogida de alimentos no perecederos para el banco de alimentos local, con talleres y actividades para el alumnado.\",\r\n  \"foto\": \"recogida-alimentos.jpg\",\r\n  \"idLugar\": 1,\r\n  \"fechaIni\": \"15/12/2026\",\r\n  \"horaIni\": \"10:00\",\r\n  \"horaFin\": \"13:30\",\r\n  \"fechaLimite\": \"10/12/2026\",\r\n  \"aforoMax\": 60,\r\n  \"idCursos\": [],\r\n  \"idCategoria\": 3,\r\n  \"requisitos\": [\r\n    \"Traer al menos un alimento no perecedero\",\r\n    \"Autorización firmada por el tutor legal\"\r\n  ],\r\n  \"idUsuarioAutor\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/eventos/1/inscripciones?idUsuario=1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "eventos",
+                    "1",
+                    "inscripciones"
+                  ],
+                  "query": [
+                    {
+                      "key": "idUsuario",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "/eventos/1/seguidos",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"titulo\": \"Recogida de Alimentos\",\r\n  \"descripcion\": \"Campaña de recogida de alimentos no perecederos para el banco de alimentos local, con talleres y actividades para el alumnado.\",\r\n  \"foto\": \"recogida-alimentos.jpg\",\r\n  \"idLugar\": 1,\r\n  \"fechaIni\": \"15/12/2026\",\r\n  \"horaIni\": \"10:00\",\r\n  \"horaFin\": \"13:30\",\r\n  \"fechaLimite\": \"10/12/2026\",\r\n  \"aforoMax\": 60,\r\n  \"idCursos\": [],\r\n  \"idCategoria\": 3,\r\n  \"requisitos\": [\r\n    \"Traer al menos un alimento no perecedero\",\r\n    \"Autorización firmada por el tutor legal\"\r\n  ],\r\n  \"idUsuarioAutor\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/eventos/1/seguidos?idUsuario=1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "eventos",
+                    "1",
+                    "seguidos"
+                  ],
+                  "query": [
+                    {
+                      "key": "idUsuario",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "PUT",
+          "item": [
+            {
+              "name": "/eventos/id",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"titulo\": \"Recogida de Alimentos\",\r\n  \"descripcion\": \"Campaña de recogida de alimentos no perecederos para el banco de alimentos local, con talleres y actividades para el alumnado.\",\r\n  \"foto\": \"recogida-alimentos.jpg\",\r\n  \"idLugar\": 1,\r\n  \"fechaIni\": \"15/12/2026\",\r\n  \"horaIni\": \"10:00\",\r\n  \"horaFin\": \"13:30\",\r\n  \"fechaLimite\": \"10/12/2026\",\r\n  \"aforoMax\": 60,\r\n  \"idCursos\": [],\r\n  \"idCategoria\": 3,\r\n  \"requisitos\": [\r\n    { \r\n        \"id\": 1, \r\n        \"descripcion\": \"Traer al menos un alimento no perecedero\" \r\n    },\r\n    {\r\n        \"id\": 2,\r\n        \"descripcion\": \"Autorización firmada por el tutor legal\"\r\n    }\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/eventos/12",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "eventos",
+                    "12"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "/eventos/id/publicado",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"fechaIni\": \"15/12/2026\",\r\n  \"horaIni\": \"10:00\",\r\n  \"horaFin\": \"13:30\",\r\n  \"fechaLimite\": \"10/12/2026\",\r\n  \"idLugar\": 1,\r\n  \"aforoMax\": 60\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/eventos/13/publicado",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "eventos",
+                    "13",
+                    "publicado"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "PATCH",
+          "item": [
+            {
+              "name": "/eventos/id/estado",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"estado\": \"PUBLICADO\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/1/estado",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "1",
+                    "estado"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "GET",
+          "item": [
+            {
+              "name": "/eventos",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/eventos?titulo=torneo&categoria=1&cursos=1,2,3&fechaIni=01/11/2026&fechaFin=31/12/2026",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "eventos"
+                  ],
+                  "query": [
+                    {
+                      "key": "titulo",
+                      "value": "torneo"
+                    },
+                    {
+                      "key": "categoria",
+                      "value": "1"
+                    },
+                    {
+                      "key": "cursos",
+                      "value": "1,2,3"
+                    },
+                    {
+                      "key": "fechaIni",
+                      "value": "01/11/2026"
+                    },
+                    {
+                      "key": "fechaFin",
+                      "value": "31/12/2026"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "/eventos/id",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/eventos/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "eventos",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "/eventos/calendario",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/eventos/calendario?mes=10&ano=2026",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "eventos",
+                    "calendario"
+                  ],
+                  "query": [
+                    {
+                      "key": "mes",
+                      "value": "10"
+                    },
+                    {
+                      "key": "ano",
+                      "value": "2026"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "/eventos/categoria/id",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/eventos/categoria/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "eventos",
+                    "categoria",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "/eventos/proximos",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/eventos/proximos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "eventos",
+                    "proximos"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "/eventos/id/inscripciones",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/eventos/1/inscripciones?enEspera=true",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "eventos",
+                    "1",
+                    "inscripciones"
+                  ],
+                  "query": [
+                    {
+                      "key": "enEspera",
+                      "value": "true"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "/eventos/id/publicaciones",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/eventos/1/publicaciones",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "eventos",
+                    "1",
+                    "publicaciones"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "DELETE",
+          "item": [
+            {
+              "name": "/eventos/id",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/eventos/12",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "eventos",
+                    "12"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "/eventos/id/inscripciones/idInscripcion",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/eventos/1/inscripciones/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "eventos",
+                    "1",
+                    "inscripciones",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lugar",
+      "item": [
+        {
+          "name": "GET",
+          "item": [
+            {
+              "name": "/lugares",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/lugares",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "lugares"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Categoria",
+      "item": [
+        {
+          "name": "GET",
+          "item": [
+            {
+              "name": "/categorias",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/categorias",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "categorias"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Usuario",
+      "item": [
+        {
+          "name": "/usuarios/id/eventos/inscritos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/1/eventos/inscritos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "1",
+                "eventos",
+                "inscritos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "/usuarios/id/eventos/seguidos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/1/eventos/seguidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "1",
+                "eventos",
+                "seguidos"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Informe",
+      "item": [
+        {
+          "name": "/informes/participacion",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/informes/participacion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "informes",
+                "participacion"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "2026-11-01T00:00",
+                  "disabled": true
+                },
+                {
+                  "key": "hasta",
+                  "value": "2026-11-30T23:59",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

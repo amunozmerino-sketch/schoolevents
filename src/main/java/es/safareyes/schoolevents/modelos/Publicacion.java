@@ -17,20 +17,20 @@ public class Publicacion {
     @Column(name = "id", nullable = false)
     private Integer id;
 
-    @Column(name = "texto", length = 2000)
+    @Column(name = "texto")
     private String texto;
 
-    @Column(name = "fecha_hora")
+    @Column(name = "fecha_hora", nullable = false)
     private LocalDateTime fechaHora;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_evento")
+    @JoinColumn(name = "id_evento", nullable = false)
     private Evento evento;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_usuario")
     private Usuario usuario;
 
-    @OneToMany(mappedBy = "publicacion", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "publicacion", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     private List<FotoPublicacion> fotos;
 }

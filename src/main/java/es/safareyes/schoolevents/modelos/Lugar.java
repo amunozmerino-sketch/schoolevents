@@ -13,12 +13,12 @@ public class Lugar {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
+    @Column(name = "id", nullable = false)
     private Integer id;
 
-    @Column(name = "nombre", length = 100)
+    @Column(name = "nombre", length = 100, nullable = false)
     private String nombre;
 
-    @Column(name = "aforo_max", precision = 3)
+    @Column(name = "aforo_max", precision = 3, nullable = false)
     private Integer aforoMax;
 }

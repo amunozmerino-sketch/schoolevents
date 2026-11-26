@@ -14,7 +14,7 @@ public class FotoPublicacion {
     @Column(name = "id", nullable = false)
     private Integer id;
 
-    @Column(name = "enlace", length = 150)
+    @Column(name = "enlace", length = 150, nullable = false)
     private String enlace;
 
     @ManyToOne(fetch = FetchType.LAZY)

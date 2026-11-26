@@ -17,20 +17,20 @@ public class Usuario {
     @Column(name = "id", nullable = false)
     private Integer id;
 
-    @Column(name = "nombre", length = 150)
+    @Column(name = "nombre", length = 150, nullable = false)
     private String nombre;
 
-    @Column(name = "apellidos", length = 150)
+    @Column(name = "apellidos", length = 150, nullable = false)
     private String apellidos;
 
     @Enumerated(EnumType.ORDINAL)
-    @Column(name = "rol", precision = 1)
+    @Column(name = "rol", precision = 1, nullable = false)
     private RolUsuario rol;
 
-    @Column(name = "email", length = 100)
+    @Column(name = "email", length = 100, nullable = false)
     private String email;
 
-    @Column(name = "contrasena", length = 20)
+    @Column(name = "contrasena", length = 20, nullable = false)
     private String contrasena;
 
     @ManyToOne(fetch = FetchType.LAZY)

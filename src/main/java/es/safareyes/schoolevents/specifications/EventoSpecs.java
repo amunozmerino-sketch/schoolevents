@@ -1,6 +1,9 @@
 package es.safareyes.schoolevents.specifications;
 
+import es.safareyes.schoolevents.modelos.Curso;
 import es.safareyes.schoolevents.modelos.Evento;
+import es.safareyes.schoolevents.modelos.enums.EstadoEvento;
+import jakarta.persistence.criteria.Join;
 import jakarta.persistence.criteria.JoinType;
 import org.springframework.data.jpa.domain.Specification;
 
@@ -19,8 +22,16 @@ public final class EventoSpecs {
 
     public static Specification<Evento> cursosIn(List<Integer> cursos) {
         return (root, query, cb) -> {
-          if (cursos == null || cursos.isEmpty()) return null;
-          return root.join("cursos", JoinType.LEFT).get("id").in(cursos);
+            if (cursos == null || cursos.isEmpty()) return null;
+
+            query.distinct(true);
+
+            Join<Evento, Curso> curso = root.join("cursos", JoinType.LEFT);
+
+            return cb.or(
+                    curso.get("id").in(cursos),
+                    cb.isNull(curso.get("id"))
+            );
         };
     }
 
@@ -36,5 +47,9 @@ public final class EventoSpecs {
             if (fechaHoraIni == null) return null;
             return cb.between(root.get("fechaHoraIni"), fechaHoraIni, fechaHoraFin == null ? fechaHoraIni : fechaHoraFin);
         };
+    }
+
+    public static Specification<Evento> estaPublicado() {
+        return (root, query, cb) -> cb.equal(root.get("estado"), EstadoEvento.PUBLICADO);
     }
 }

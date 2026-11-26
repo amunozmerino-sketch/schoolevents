@@ -1,20 +1,33 @@
 package es.safareyes.schoolevents.dto.response;
 
-import es.safareyes.schoolevents.modelos.Usuario;
-
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 
 public record EventoResponse(
         Integer id,
+
         String titulo,
+
         String descripcion,
+
+        String foto,
+
         String lugar,
-        String fechaHoraIni,
-        String fechaHoraFin,
-        String fechaHoraLimite,
+
+        LocalDate fechaIni,
+
+        LocalTime horaIni,
+
+        LocalTime horaFin,
+
+        LocalDate fechaLimite,
+
         Integer aforoMax,
-        List<CursoResponse> cursos,
-        CategoriaResponse categoria,
-        List<RequisitoResumenResponse> requisitos,
-        Usuario usuarioAutor
+
+        List<String> cursos,
+
+        String categoria,
+
+        List<String> requisitos
 ) {}

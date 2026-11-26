@@ -16,10 +16,10 @@ public class Notificacion {
     @Column(name = "id", nullable = false)
     private Integer id;
 
-    @Column(name = "fecha_hora")
+    @Column(name = "fecha_hora", nullable = false)
     private LocalDateTime fechaHora;
 
-    @Column(name = "mensaje")
+    @Column(name = "mensaje", nullable = false)
     private String mensaje;
 
     @Column(name = "leida", nullable = false)

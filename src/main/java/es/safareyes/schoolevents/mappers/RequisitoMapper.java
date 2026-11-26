@@ -12,4 +12,8 @@ public interface RequisitoMapper {
     RequisitoResumenResponse aResumen(Requisito requisito);
 
     List<RequisitoResumenResponse> aListaResumen(List<Requisito> requisitos);
+
+    default List<String> aListaDescripcionesResponse(List<Requisito> requisitos) {
+        return requisitos.stream().map(Requisito::getDescripcion).toList();
+    }
 }
