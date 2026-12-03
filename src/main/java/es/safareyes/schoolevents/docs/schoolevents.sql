@@ -12,8 +12,8 @@ CREATE TABLE usuario(
 	nombre varchar(150) NOT NULL,
 	apellidos varchar(150) NOT NULL,
 	rol int NOT NULL,
-	email varchar(100) NOT NULL,
-	contrasena varchar(20) NOT NULL,
+	email varchar(100) NOT NULL UNIQUE,
+	contrasena varchar(100) NOT NULL,
 	id_curso int REFERENCES curso(id) 
 		ON DELETE SET NULL 
 		ON UPDATE CASCADE,

@@ -9,6 +9,8 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -59,6 +61,22 @@ public class ErrorGlobalController {
 
         ProblemDetail problema = construir(HttpStatus.BAD_REQUEST, "Datos no válidos", "Revisa los campos indicados");
         problema.setProperty("errores", errores);
+        return problema;
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    ProblemDetail credencialesIncorrectas(BadCredentialsException e) {
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNAUTHORIZED, "El email o la contraseña no son correctos");
+        problema.setTitle("Credenciales incorrectas");
+        return problema;
+    }
+
+    @ExceptionHandler(DisabledException.class)
+    ProblemDetail cuentaDesactivada(DisabledException e) {
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(
+                HttpStatus.FORBIDDEN, "Esta cuenta está desactivada");
+        problema.setTitle("Cuenta desactivada");
         return problema;
     }
 
