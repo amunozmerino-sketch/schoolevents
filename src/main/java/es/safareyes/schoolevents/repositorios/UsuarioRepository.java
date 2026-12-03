@@ -10,6 +10,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
@@ -33,4 +34,8 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
     WHERE u.id = :idUsuario
     """)
     List<Notificacion> buscarNotificaciones(@Param("idUsuario") Integer idUsuario);
+
+    Optional<Usuario> findByEmailIgnoreCase(String email);
+
+    boolean existsByEmailIgnoreCase(String email);
 }

@@ -4,12 +4,14 @@ import es.safareyes.schoolevents.modelos.enums.RolUsuario;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
 @Table(name = "usuario")
 @Getter @Setter
 @NoArgsConstructor @AllArgsConstructor @Builder
+@ToString(exclude = "contrasena")
 public class Usuario {
 
     @Id
@@ -27,11 +29,17 @@ public class Usuario {
     @Column(name = "rol", precision = 1, nullable = false)
     private RolUsuario rol;
 
-    @Column(name = "email", length = 100, nullable = false)
+    @Column(name = "email", length = 100, nullable = false, unique = true)
     private String email;
 
-    @Column(name = "contrasena", length = 20, nullable = false)
+    @Column(name = "contrasena", length = 100, nullable = false)
     private String contrasena;
+
+    @Column(name = "activo", nullable = false)
+    private Boolean activo;
+
+    @Column(name = "fecha_alta", nullable = false, updatable = false)
+    private LocalDateTime fechaAlta;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_curso")
